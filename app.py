@@ -3,9 +3,6 @@ from config import create_app, db
 from models import Hero, Power, HeroPower
 
 app = create_app()
-
-# --------------------
-# GET /heroes
 # --------------------
 @app.get("/heroes")
 def get_heroes():
@@ -14,10 +11,6 @@ def get_heroes():
         hero.to_dict(only=("id", "name", "super_name"))
         for hero in heroes
     ]), 200
-
-
-# --------------------
-# GET /heroes/<id>
 # --------------------
 @app.get("/heroes/<int:id>")
 def get_hero_by_id(id):
@@ -27,19 +20,11 @@ def get_hero_by_id(id):
         return jsonify({"error": "Hero not found"}), 404
 
     return jsonify(hero.to_dict()), 200
-
-
-# --------------------
-# GET /powers
 # --------------------
 @app.get("/powers")
 def get_powers():
     powers = Power.query.all()
     return jsonify([power.to_dict() for power in powers]), 200
-
-
-# --------------------
-# GET /powers/<id>
 # --------------------
 @app.get("/powers/<int:id>")
 def get_power_by_id(id):
@@ -48,11 +33,7 @@ def get_power_by_id(id):
     if not power:
         return jsonify({"error": "Power not found"}), 404
 
-    return jsonify(power.to_dict()), 200
-
-
-# --------------------
-# PATCH /powers/<id>
+    return jsonify(power.to_dict()), 20
 # --------------------
 @app.patch("/powers/<int:id>")
 def update_power(id):
@@ -70,10 +51,6 @@ def update_power(id):
         db.session.rollback()
         return jsonify({"errors": [str(e)]}), 422
 
-
-# --------------------
-# POST /hero_powers
-# --------------------
 @app.post("/hero_powers")
 def create_hero_power():
     try:
